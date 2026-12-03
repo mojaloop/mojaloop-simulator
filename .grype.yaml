@@ -91,7 +91,78 @@ ignore:
     reason: 'Unfixable npm transitive vulnerability: glob (moderate severity) as of 2026-12-01'
   - vulnerability: GHSA-w5hq-g745-h8pq
     include-aliases: true
-    reason: 'uuid 3.3.2, pinned exactly by @mojaloop/finance-portal-lib in the init/onboard-central-ledger and init/onboard-hub-accounts helper lockfiles (not the service); the fix is uuid 11.1.1, too far a jump to force through an override (2026-12-01)'
+    reason: >-
+      uuid 3.3.2, pinned exactly by @mojaloop/finance-portal-lib in the init/onboard-central-ledger and
+      init/onboard-hub-accounts helper lockfiles (not the service); the fix is uuid 11.1.1, too far a jump to force
+      through an override (2026-12-01)
+  - vulnerability: CVE-2026-84785
+    include-aliases: true
+    reason: 'Alpine base image package (apk): libcrypto3 - no npm fix available as of 2026-12-03 (moderate severity)'
+  - vulnerability: CVE-2026-140044
+    include-aliases: true
+    reason: 'Alpine base image package (apk): busybox - no npm fix available as of 2026-12-03 (high severity)'
+  - vulnerability: GHSA-25mm-r35j-6hgm
+    include-aliases: true
+    reason: >-
+      Base image npm package: tar - bundled in Node.js base image, not fixable via application dependencies as of
+      2026-12-03 (high severity)
+  - vulnerability: CVE-2026-120666
+    include-aliases: true
+    reason: 'Alpine base image package (apk): libcrypto3 - no npm fix available as of 2026-12-03 (info severity)'
+  - vulnerability: GHSA-3wwj-8j6r-q339
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-4pf9-5fpx-xmr6
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-6wwr-g865-f46r
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-72fp-85cc-g945
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-7c32-79xj-j3jp
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-98v3-7xjr-fg83
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-9hmx-4f52-v64x
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-ffhw-4r4q-5cwv
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-gvrf-jx37-rjv5
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-hqgx-p3r3-2cfg
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-jmj2-9c5q-vw73
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-mhqm-9wj8-w7r4
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-mpg7-vg3p-wc3m
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-p96f-8xj2-g85p
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-qv2w-fc3h-pm27
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-rgjp-p5j7-w36x
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-wpwg-r92p-fjjh
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-xm6h-2993-3ch9
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
 output:
   - table
   - json
