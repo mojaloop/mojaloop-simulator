@@ -4,6 +4,6 @@
     "eslint",
     "uuid",
     "@mojaloop/central-services-logger",
-    "why-4605: hold the mojaloop/project#4605 set (central-services-logger 12, central-services-stream 12, database-lib 12, central-services-shared 20). Those releases leave the process exit to the application through Util.startingProcess, which this service does not use yet, so its SIGTERM and crash shutdown would change. Move all four together when the service adopts startingProcess under #4605."
+    "why-startingprocess: hold the process-exit releases from mojaloop/project#4605 (central-services-logger 12, central-services-stream 12, database-lib 12, central-services-shared 20). They leave the process exit to the application through Util.startingProcess, which this service does not use yet, so its SIGTERM and crash shutdown would change. Move all four together when the service adopts startingProcess, tracked as step 4 of mojaloop/project#4604 (this service is not on that list yet)."
   ]
 }
