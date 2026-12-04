@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [15.5.6](https://github.com/mojaloop/mojaloop-simulator/compare/v15.5.5...v15.5.6) (2026-12-04)
+
+
+### Chore
+
+* **deps:** update dependencies, apply security patches and move to Node 26 ([#215](https://github.com/mojaloop/mojaloop-simulator/issues/215)) ([6b54b13](https://github.com/mojaloop/mojaloop-simulator/commit/6b54b1376ada104f1ecb98546ca7c6b720225121))
+
 ### [15.5.5](https://github.com/mojaloop/mojaloop-simulator/compare/v15.5.4...v15.5.5) (2026-10-16)
 
 
