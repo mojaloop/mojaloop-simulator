@@ -1,22 +1,5 @@
 scan-type: source
 ignore:
-  - vulnerability: GHSA-83g3-92jg-28cx
-    include-aliases: true
-    reason: >-
-      tar arbitrary file overwrite via symlink chain - base image tar 6.2.1/7.4.3, requires Node.js release with updated
-      npm
-  - vulnerability: GHSA-34x7-hfp2-rc4v
-    include-aliases: true
-    reason: tar arbitrary file overwrite - base image tar 6.2.1/7.4.3, requires Node.js release with updated npm
-  - vulnerability: GHSA-r6q2-hw4h-h46w
-    include-aliases: true
-    reason: tar arbitrary file overwrite - base image tar 6.2.1/7.4.3, requires Node.js release with updated npm
-  - vulnerability: GHSA-8qq5-rm4j-mr97
-    include-aliases: true
-    reason: tar arbitrary file overwrite - base image tar 6.2.1/7.4.3, requires Node.js release with updated npm
-  - vulnerability: GHSA-5j98-mcp5-4vw2
-    include-aliases: true
-    reason: glob 10.4.5 ReDoS - transitive dependency in Docker image, override not possible for this dep path
   - vulnerability: CVE-2025-60876
     package:
       type: apk
@@ -39,66 +22,147 @@ ignore:
   - vulnerability: CVE-2026-63072
     include-aliases: true
     reason: 'Alpine base image package (apk): libcrypto3 - no npm fix available as of 2026-09-17 (high severity)'
-  - vulnerability: GHSA-mh99-v99m-4gvg
-    include-aliases: true
-    reason: >-
-      Base image npm package: brace-expansion - bundled in Node.js base image, not fixable via application dependencies
-      as of 2026-09-17 (high severity)
-  - vulnerability: GHSA-rgw5-rvv9-x895
-    include-aliases: true
-    reason: >-
-      Base image npm package: brace-expansion - bundled in Node.js base image, not fixable via application dependencies
-      as of 2026-09-17 (high severity)
   - vulnerability: CVE-2026-54874
     include-aliases: true
     reason: 'Alpine base image package (apk): libcrypto3 - no npm fix available as of 2026-09-17 (high severity)'
   - vulnerability: CVE-2026-63075
     include-aliases: true
     reason: 'Alpine base image package (apk): libcrypto3 - no npm fix available as of 2026-09-17 (high severity)'
-  - vulnerability: GHSA-r292-9mhp-454m
-    include-aliases: true
-    reason: >-
-      Base image npm package: tar - bundled in Node.js base image, not fixable via application dependencies as of
-      2026-09-17 (high severity)
-  - vulnerability: GHSA-mwp4-54f8-5fhr
-    include-aliases: true
-    reason: >-
-      Base image npm package: ip-address - bundled in Node.js base image, not fixable via application dependencies as of
-      2026-09-17 (high severity)
   - vulnerability: CVE-2026-63074
     include-aliases: true
     reason: 'Alpine base image package (apk): libcrypto3 - no npm fix available as of 2026-09-17 (moderate severity)'
-  - vulnerability: GHSA-4xrf-jv44-h6hh
-    include-aliases: true
-    reason: >-
-      Base image npm package: ip-address - bundled in Node.js base image, not fixable via application dependencies as of
-      2026-09-17 (moderate severity)
-  - vulnerability: GHSA-22jq-vg5j-6vgg
-    include-aliases: true
-    reason: >-
-      Base image npm package: ip-address - bundled in Node.js base image, not fixable via application dependencies as of
-      2026-09-17 (moderate severity)
   - vulnerability: CVE-2026-75803
     include-aliases: true
     reason: 'Alpine base image package (apk): libcrypto3 - no npm fix available as of 2026-09-17 (critical severity)'
-  - vulnerability: GHSA-v3r7-h72x-cjcm
+  - vulnerability: CVE-2026-107494
+    include-aliases: true
+    reason: 'Alpine base image package (apk): libcrypto3 - no npm fix available as of 2026-12-01 (high severity)'
+  - vulnerability: CVE-2026-124709
+    include-aliases: true
+    reason: 'Alpine base image package (apk): libcrypto3 - no npm fix available as of 2026-12-01 (high severity)'
+  - vulnerability: CVE-2026-121482
+    include-aliases: true
+    reason: 'Alpine base image package (apk): libcrypto3 - no npm fix available as of 2026-12-01 (high severity)'
+  - vulnerability: CVE-2026-84786
+    include-aliases: true
+    reason: 'Alpine base image package (apk): libcrypto3 - no npm fix available as of 2026-12-01 (high severity)'
+  - vulnerability: CVE-2026-4738
+    include-aliases: true
+    reason: 'Alpine base image package (apk): zlib - no npm fix available as of 2026-12-01 (critical severity)'
+  - vulnerability: GHSA-3g3m-2fjr-6pw4
     include-aliases: true
     reason: >-
-      Base image npm package: undici - bundled in Node.js base image, not fixable via application dependencies as of
-      2026-09-17 (moderate severity)
-  - vulnerability: GHSA-m8rv-5g2x-5cg5
+      Base image npm package: glob - bundled in Node.js base image, not fixable via application dependencies as of
+      2026-12-01 (moderate severity)
+  - vulnerability: CVE-2026-95692
+    include-aliases: true
+    reason: 'Alpine base image package (apk): libcrypto3 - no npm fix available as of 2026-12-01 (high severity)'
+  - vulnerability: GHSA-g3hv-75wg-m249
     include-aliases: true
     reason: >-
-      Base image npm package: undici - bundled in Node.js base image, not fixable via application dependencies as of
-      2026-09-17 (moderate severity)
-  - vulnerability: GHSA-8xcm-r25x-g524
+      Base image npm package: minimatch - bundled in Node.js base image, not fixable via application dependencies as of
+      2026-12-01 (moderate severity)
+  - vulnerability: CVE-2026-107496
     include-aliases: true
-    reason: >-
-      Base image npm package: undici - bundled in Node.js base image, not fixable via application dependencies as of
-      2026-09-17 (moderate severity)
+    reason: 'Alpine base image package (apk): libcrypto3 - no npm fix available as of 2026-12-01 (high severity)'
+  - vulnerability: CVE-2026-95691
+    include-aliases: true
+    reason: 'Alpine base image package (apk): libcrypto3 - no npm fix available as of 2026-12-01 (high severity)'
+  - vulnerability: CVE-2026-88823
+    include-aliases: true
+    reason: 'Alpine base image package (apk): libcrypto3 - no npm fix available as of 2026-12-01 (high severity)'
+  - vulnerability: CVE-2026-95690
+    include-aliases: true
+    reason: 'Alpine base image package (apk): libcrypto3 - no npm fix available as of 2026-12-01 (moderate severity)'
+  - vulnerability: CVE-2026-88822
+    include-aliases: true
+    reason: 'Alpine base image package (apk): libcrypto3 - no npm fix available as of 2026-12-01 (moderate severity)'
+  - vulnerability: CVE-2026-35190
+    include-aliases: true
+    reason: 'Alpine base image package (apk): libcrypto3 - no npm fix available as of 2026-12-01 (moderate severity)'
+  - vulnerability: CVE-2026-107493
+    include-aliases: true
+    reason: 'Alpine base image package (apk): libcrypto3 - no npm fix available as of 2026-12-01 (high severity)'
+  - vulnerability: GHSA-c859-jr93-m5j4
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: minimatch (moderate severity) as of 2026-12-01'
+  - vulnerability: GHSA-qxr8-q827-836c
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: glob (moderate severity) as of 2026-12-01'
   - vulnerability: GHSA-w5hq-g745-h8pq
     include-aliases: true
-    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-09-17'
+    reason: >-
+      uuid 3.3.2, pinned exactly by @mojaloop/finance-portal-lib in the init/onboard-central-ledger and
+      init/onboard-hub-accounts helper lockfiles (not the service); the fix is uuid 11.1.1, too far a jump to force
+      through an override (2026-12-01)
+  - vulnerability: CVE-2026-84785
+    include-aliases: true
+    reason: 'Alpine base image package (apk): libcrypto3 - no npm fix available as of 2026-12-03 (moderate severity)'
+  - vulnerability: CVE-2026-140044
+    include-aliases: true
+    reason: 'Alpine base image package (apk): busybox - no npm fix available as of 2026-12-03 (high severity)'
+  - vulnerability: GHSA-25mm-r35j-6hgm
+    include-aliases: true
+    reason: >-
+      Base image npm package: tar - bundled in Node.js base image, not fixable via application dependencies as of
+      2026-12-03 (high severity)
+  - vulnerability: CVE-2026-120666
+    include-aliases: true
+    reason: 'Alpine base image package (apk): libcrypto3 - no npm fix available as of 2026-12-03 (info severity)'
+  - vulnerability: GHSA-3wwj-8j6r-q339
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-4pf9-5fpx-xmr6
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-6wwr-g865-f46r
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-72fp-85cc-g945
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-7c32-79xj-j3jp
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-98v3-7xjr-fg83
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-9hmx-4f52-v64x
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-ffhw-4r4q-5cwv
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-gvrf-jx37-rjv5
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-hqgx-p3r3-2cfg
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-jmj2-9c5q-vw73
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-mhqm-9wj8-w7r4
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-mpg7-vg3p-wc3m
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-p96f-8xj2-g85p
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-qv2w-fc3h-pm27
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-rgjp-p5j7-w36x
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-wpwg-r92p-fjjh
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-xm6h-2993-3ch9
+    include-aliases: true
+    reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
 output:
   - table
   - json

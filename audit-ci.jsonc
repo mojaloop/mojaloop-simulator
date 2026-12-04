@@ -6,14 +6,44 @@
   "allowlist": [
     // NOTE: Please add as much information as possible to any items added to the allowList
     //
-    // The entry below is an advisory with NO patched release published. Everything
-    // else is fixed with a real override in package.json rather than suppressed here.
+    // Every entry below is an advisory with no patched release inside the range its
+    // consumers ask for. Everything fixable is fixed with a per-major override in
+    // package.json rather than suppressed here.
     //
-    // GHSA-vfj7-8cjw-p6xm - braces: stack-exhaustion DoS through deeply nested patterns.
-    // Advisory covers "<= 3.0.3" and 3.0.3 is the latest version published, so there is
-    // nothing to upgrade to. Dev-tooling only, never on a runtime path:
-    // micromatch -> fast-glob -> globby and @typescript-eslint/typescript-estree.
-    // Remove once braces 3.0.4 or later ships.
-    "GHSA-vfj7-8cjw-p6xm"
+    // glob and minimatch: dev tooling only (ava's @vercel/nft, jest, nyc, typescript-eslint,
+    // node-gyp's cacache), never on a runtime path. glob 10.x has no patched release and the
+    // latest glob 13.x (13.0.7) is inside GHSA-qxr8-q827-836c; the minimatch 9.x and 10.x
+    // lines have no release outside GHSA-g3hv-75wg-m249 / GHSA-c859-jr93-m5j4 (fixed in 11.x).
+    "GHSA-3g3m-2fjr-6pw4",
+    "GHSA-qxr8-q827-836c",
+    "GHSA-g3hv-75wg-m249",
+    "GHSA-c859-jr93-m5j4",
+    //
+    // tar: every tar 7 release is affected and the fixes ship only in tar 8, while all
+    // consumers here ask for ^7 (sqlite3, node-gyp, @mapbox/node-pre-gyp). package.json holds
+    // "tar@7" at the latest 7.x; forcing tar 8 across the major onto them is not safe.
+    // tar is build-time only here: sqlite3's install (prebuild-install, falling back to
+    // node-gyp rebuild, which extracts via node-gyp and sqlite3's deps/extract.js) and ava's
+    // @vercel/nft (through @mapbox/node-pre-gyp). Nothing in src/ loads it and the service
+    // never extracts an archive at runtime. Remove these once the consumers move to tar 8.
+    "GHSA-25mm-r35j-6hgm",
+    "GHSA-3wwj-8j6r-q339",
+    "GHSA-4pf9-5fpx-xmr6",
+    "GHSA-6wwr-g865-f46r",
+    "GHSA-72fp-85cc-g945",
+    "GHSA-7c32-79xj-j3jp",
+    "GHSA-98v3-7xjr-fg83",
+    "GHSA-9hmx-4f52-v64x",
+    "GHSA-ffhw-4r4q-5cwv",
+    "GHSA-gvrf-jx37-rjv5",
+    "GHSA-hqgx-p3r3-2cfg",
+    "GHSA-jmj2-9c5q-vw73",
+    "GHSA-mhqm-9wj8-w7r4",
+    "GHSA-mpg7-vg3p-wc3m",
+    "GHSA-p96f-8xj2-g85p",
+    "GHSA-qv2w-fc3h-pm27",
+    "GHSA-rgjp-p5j7-w36x",
+    "GHSA-wpwg-r92p-fjjh",
+    "GHSA-xm6h-2993-3ch9"
   ]
 }
