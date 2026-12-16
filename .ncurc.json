@@ -3,7 +3,7 @@
     "eslint-plugin-ava",
     "eslint",
     "uuid",
-    "@mojaloop/central-services-logger",
-    "why-startingprocess: hold the process-exit releases from mojaloop/project#4605 (central-services-logger 12, central-services-stream 12, database-lib 12, central-services-shared 20). They leave the process exit to the application through Util.startingProcess, which this service does not use yet, so its SIGTERM and crash shutdown would change. Move all four together when the service adopts startingProcess, tracked as step 4 of mojaloop/project#4604 (this service is not on that list yet)."
+    "audit-ci",
+    "why-audit-ci: hold audit-ci at 7.x. audit-ci 8.0.0 reads its options from the config file only, and the mojaloop/build orb's Vulnerability check runs `npm run audit:check -- -o json`, which 8.x rejects. Lift when the orb stops passing the flag."
   ]
 }

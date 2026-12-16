@@ -163,6 +163,27 @@ ignore:
   - vulnerability: GHSA-xm6h-2993-3ch9
     include-aliases: true
     reason: 'Unfixable npm transitive vulnerability: unknown (unknown severity) as of 2026-12-03'
+  - vulnerability: GHSA-9239-v992-p74f
+    include-aliases: true
+    reason: >-
+      tar 7.5.24 (latest 7.x), build-time only: sqlite3 and node-gyp install, @vercel/nft under ava. Every consumer
+      asks for tar ^7 and the fix ships only in tar 8.0.0; the service never extracts archives at runtime (2026-12-15)
+  - vulnerability: GHSA-5qxq-cgm8-6j7r
+    include-aliases: true
+    reason: >-
+      tar 7.5.24 (latest 7.x), build-time only: sqlite3 and node-gyp install, @vercel/nft under ava. Every consumer
+      asks for tar ^7 and the fix ships only in tar 8.0.0; the service never extracts archives at runtime (2026-12-15)
+  - vulnerability: GHSA-343g-5v7x-x325
+    include-aliases: true
+    reason: >-
+      tar 7.5.24 (latest 7.x), build-time only: sqlite3 and node-gyp install, @vercel/nft under ava. Every consumer
+      asks for tar ^7 and the fix ships only in tar 8.0.0; the service never extracts archives at runtime (2026-12-15)
+  - vulnerability: GHSA-c6wh-w8c3-cv3g
+    include-aliases: true
+    reason: >-
+      glob 7.2.3 (yamljs, loaded only by its yaml2json/json2yaml CLI scripts, never by the service), 10.5.0 (ava,
+      jest) and 13.0.7 (nyc, rimraf, cacache under node-gyp). Fixed only in glob 14.0.6; the 7, 10 and 13 lines have
+      no patched release (2026-12-15)
 output:
   - table
   - json
