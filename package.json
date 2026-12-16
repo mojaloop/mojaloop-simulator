@@ -79,7 +79,7 @@
   },
   "devDependencies": {
     "@types/jest": "30.0.0",
-    "audit-ci": "7.1.0",
+    "audit-ci": "8.0.1",
     "ava": "8.6.0",
     "axios": "1.22.0",
     "eslint": "9.27.0",

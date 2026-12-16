@@ -2,8 +2,6 @@
   "reject": [
     "eslint-plugin-ava",
     "eslint",
-    "uuid",
-    "audit-ci",
-    "why-audit-ci: hold audit-ci at 7.x. audit-ci 8.0.0 reads its options from the config file only, and the mojaloop/build orb's Vulnerability check runs `npm run audit:check -- -o json`, which 8.x rejects. Lift when the orb stops passing the flag."
+    "uuid"
   ]
 }
