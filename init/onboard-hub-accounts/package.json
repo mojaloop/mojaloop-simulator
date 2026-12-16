@@ -11,15 +11,15 @@
   "devDependencies": {
     "audit-ci": "7.1.0",
     "eslint": "9.27.0",
-    "eslint-plugin-import": "2.31.0"
+    "eslint-plugin-import": "2.32.0"
   },
   "scripts": {
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "start": "node onboard-hub-accounts.js",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dep:check": "npx ncu -e 2",
-    "dep:update": "npx ncu -u",
+    "dep:check": "npx npm-check-updates -e 2",
+    "dep:update": "npx npm-check-updates -u",
     "audit:check": "npx audit-ci",
     "audit:fix": "npm audit fix"
   },
