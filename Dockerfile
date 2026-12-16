@@ -1,5 +1,5 @@
 # Arguments
-ARG NODE_VERSION="26.14.0-alpine3.24"
+ARG NODE_VERSION="26.15.0-alpine3.25"
 # NOTE: Ensure you set NODE_VERSION Build Argument as follows...
 #
 #  export NODE_VERSION="$(cat .nvmrc)-alpine" \
