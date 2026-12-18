@@ -2,6 +2,8 @@
   "reject": [
     "eslint-plugin-ava",
     "eslint",
-    "uuid"
+    "uuid",
+    "openapi-jsonschema-parameters",
+    "why-openapi-jsonschema-parameters: TODO 13.0.0/13.0.1 (2026-12-18) is a new major of a runtime dependency (src/lib/validate.js); its dist differs from 12.1.3 only in compiler output and it moves to openapi-types 13, so it looks safe, but it was released after this branch was verified; take it in the next maintenance run with a full validation test pass"
   ]
 }
