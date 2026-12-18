@@ -32,8 +32,10 @@
 const Config = require('#src/lib/config');
 
 const test = require('ava').default;
+const sinon = require('sinon');
 
 const Model = require('#src/models/model');
+const { logger } = require('#src/lib/logger');
 
 const { cloneDeep } = require('./TestUtils');
 
@@ -263,6 +265,111 @@ test('create and update a party with idSubValue without extensionList', async (t
     await model.party.update(newParty, idType, idValue, idSubValue);
     const changed = await model.party.get(idType, idValue, idSubValue);
     t.notDeepEqual({ orig }, { changed });
+});
+
+// The party extension and account writes are not awaited. Their failures must be logged, not left
+// as unhandled rejections, which end the process.
+const watchUnhandledRejections = () => {
+    const rejections = [];
+    const listener = (reason) => rejections.push(reason);
+    process.on('unhandledRejection', listener);
+    return { rejections, stop: () => process.off('unhandledRejection', listener) };
+};
+
+const waitForCalls = async (stub, count) => {
+    for (let i = 0; i < 100 && stub.callCount < count; i += 1) {
+        // eslint-disable-next-line no-await-in-loop
+        await new Promise((resolve) => setTimeout(resolve, 10));
+    }
+};
+
+const failingDb = () => {
+    const err = new Error('SQLITE_BUSY: database is locked');
+    const run = sinon.stub().rejects(err);
+    run.onFirstCall().resolves(); // the awaited party UPDATE
+    return { run, get: sinon.stub().rejects(err) };
+};
+
+const failedPartyUpdate = {
+    displayName: 'randName',
+    idType,
+    idValue,
+    extensionList: [{ key: 'accountNumber', value: '1' }, { key: 'accountType', value: 'Wallet' }],
+    accounts: [{ currency: 'USD', description: 'savings', address: 'moja.blue.1' }],
+};
+
+test('create a party with duplicate extension keys logs the failed insert', async (t) => {
+    const { model } = t.context;
+    const errorLog = sinon.stub(logger, 'error');
+    const unhandled = watchUnhandledRejections();
+    try {
+        await model.party.create({
+            ...partyCreate,
+            extensionList: [{ key: 'accountNumber', value: '1' }, { key: 'accountNumber', value: '2' }],
+        });
+        await waitForCalls(errorLog, 1);
+        await new Promise((resolve) => setImmediate(resolve));
+
+        t.is(errorLog.callCount, 1);
+        t.regex(errorLog.firstCall.args[0], new RegExp(`^Party extension insert failed for idValue ${idValue}`));
+        t.is(errorLog.firstCall.args[1].code, 'SQLITE_CONSTRAINT');
+        t.deepEqual(unhandled.rejections, []);
+        const res = await model.party.get(idType, idValue);
+        // the inserts run in parallel, so either value may win
+        t.is(res.extensionList.length, 1);
+        t.is(res.extensionList[0].key, 'accountNumber');
+    } finally {
+        unhandled.stop();
+        errorLog.restore();
+    }
+});
+
+test('update a party logs failed extension and account writes', async (t) => {
+    const { model } = t.context;
+    const errorLog = sinon.stub(logger, 'error');
+    const unhandled = watchUnhandledRejections();
+    model.party.db = failingDb();
+    try {
+        await model.party.update(failedPartyUpdate, idType, idValue);
+        await waitForCalls(errorLog, 6);
+        await new Promise((resolve) => setImmediate(resolve));
+
+        // 2 extensions x (update + insert) + 1 account x (update + insert)
+        t.is(errorLog.callCount, 6);
+        t.deepEqual(
+            errorLog.getCalls().map((c) => c.args[0]).sort(),
+            [
+                'account insert', 'account update',
+                'extension insert', 'extension insert', 'extension update', 'extension update',
+            ].map((op) => `Party ${op} failed for idValue ${idValue}: `),
+        );
+        t.true(errorLog.getCalls().every((c) => c.args[1].message === 'SQLITE_BUSY: database is locked'));
+        t.deepEqual(unhandled.rejections, []);
+    } finally {
+        model.party.db = model.db;
+        unhandled.stop();
+        errorLog.restore();
+    }
+});
+
+test('update a party with idSubValue logs failed extension and account writes', async (t) => {
+    const { model } = t.context;
+    const errorLog = sinon.stub(logger, 'error');
+    const unhandled = watchUnhandledRejections();
+    model.party.db = failingDb();
+    try {
+        await model.party.update({ ...failedPartyUpdate, idSubValue }, idType, idValue, idSubValue);
+        await waitForCalls(errorLog, 6);
+        await new Promise((resolve) => setImmediate(resolve));
+
+        t.is(errorLog.callCount, 6);
+        t.true(errorLog.getCalls().every((c) => c.args[0].endsWith(`failed for idValue ${idValue} idSubValue ${idSubValue}: `)));
+        t.deepEqual(unhandled.rejections, []);
+    } finally {
+        model.party.db = model.db;
+        unhandled.stop();
+        errorLog.restore();
+    }
 });
 
 test('retrieve a participant', async (t) => {
