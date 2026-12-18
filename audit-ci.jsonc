@@ -14,8 +14,13 @@
     // node-gyp's cacache), never on a runtime path. glob 10.x has no patched release and the
     // latest glob 13.x (13.0.7) is inside GHSA-qxr8-q827-836c; the minimatch 9.x and 10.x
     // lines have no release outside GHSA-g3hv-75wg-m249 / GHSA-c859-jr93-m5j4 (fixed in 11.x).
+    // GHSA-c6wh-w8c3-cv3g (glob <=14.0.5, absolute `ignore` bypass when root/cwd contains braces) is
+    // fixed only in glob 14.0.6; consumers ask for ^7 (yamljs), ^10 (@vercel/nft, jest) and ^13 (nyc,
+    // rimraf, cacache), and none of those lines has a patched release. yamljs is a runtime dependency,
+    // but it loads glob only in its yaml2json/json2yaml CLI scripts, which the service never runs.
     "GHSA-3g3m-2fjr-6pw4",
     "GHSA-qxr8-q827-836c",
+    "GHSA-c6wh-w8c3-cv3g",
     "GHSA-g3hv-75wg-m249",
     "GHSA-c859-jr93-m5j4",
     //
@@ -44,6 +49,9 @@
     "GHSA-qv2w-fc3h-pm27",
     "GHSA-rgjp-p5j7-w36x",
     "GHSA-wpwg-r92p-fjjh",
-    "GHSA-xm6h-2993-3ch9"
+    "GHSA-xm6h-2993-3ch9",
+    "GHSA-9239-v992-p74f",
+    "GHSA-5qxq-cgm8-6j7r",
+    "GHSA-343g-5v7x-x325"
   ]
 }

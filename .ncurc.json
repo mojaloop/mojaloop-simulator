@@ -3,7 +3,7 @@
     "eslint-plugin-ava",
     "eslint",
     "uuid",
-    "@mojaloop/central-services-logger",
-    "why-startingprocess: hold the process-exit releases from mojaloop/project#4605 (central-services-logger 12, central-services-stream 12, database-lib 12, central-services-shared 20). They leave the process exit to the application through Util.startingProcess, which this service does not use yet, so its SIGTERM and crash shutdown would change. Move all four together when the service adopts startingProcess, tracked as step 4 of mojaloop/project#4604 (this service is not on that list yet)."
+    "openapi-jsonschema-parameters",
+    "why-openapi-jsonschema-parameters: TODO 13.0.0/13.0.1 (2026-12-18) is a new major of a runtime dependency (src/lib/validate.js); its dist differs from 12.1.3 only in compiler output and it moves to openapi-types 13, so it looks safe, but it was released after this branch was verified; take it in the next maintenance run with a full validation test pass"
   ]
 }

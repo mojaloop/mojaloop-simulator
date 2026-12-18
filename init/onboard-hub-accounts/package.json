@@ -9,24 +9,27 @@
     "uuid": "^11.0.5"
   },
   "devDependencies": {
-    "audit-ci": "7.1.0",
+    "audit-ci": "8.0.1",
     "eslint": "9.27.0",
-    "eslint-plugin-import": "2.31.0"
+    "eslint-plugin-import": "2.32.0"
   },
   "scripts": {
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "start": "node onboard-hub-accounts.js",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dep:check": "npx ncu -e 2",
-    "dep:update": "npx ncu -u",
-    "audit:check": "npx audit-ci",
+    "dep:check": "npx npm-check-updates -e 2",
+    "dep:update": "npx npm-check-updates -u",
+    "audit:check": "npx audit-ci --config ./audit-ci.jsonc",
     "audit:fix": "npm audit fix"
   },
   "overrides": {
     "minimist": "1.2.8",
     "node-fetch": "3.3.2",
-    "brace-expansion": "1.1.21"
+    "brace-expansion": "1.1.21",
+    "cross-spawn@7": "7.1.2",
+    "semver@6": "6.3.2",
+    "semver@7": "7.8.6"
   },
   "author": "Matt Kingston <matt.kingston@modusbox.com>",
   "license": "Apache-2.0"
