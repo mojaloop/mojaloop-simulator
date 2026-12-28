@@ -9,7 +9,7 @@
     "uuid": "^11.0.5"
   },
   "devDependencies": {
-    "audit-ci": "8.0.1",
+    "audit-ci": "8.1.1",
     "eslint": "9.27.0",
     "eslint-plugin-import": "2.32.0"
   },
