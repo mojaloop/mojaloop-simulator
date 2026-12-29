@@ -1,5 +1,5 @@
 # Arguments
-ARG NODE_VERSION="26.14.0-alpine3.24"
+ARG NODE_VERSION="26.15.1-alpine3.25"
 # NOTE: Ensure you set NODE_VERSION Build Argument as follows...
 #
 #  export NODE_VERSION="$(cat .nvmrc)-alpine" \
@@ -26,6 +26,9 @@ COPY src /opt/app/src
 
 FROM node:${NODE_VERSION}
 WORKDIR /opt/app/
+
+# Take the Alpine security fixes released after the base image was built
+RUN apk upgrade --no-cache
 
 # Create empty log file & link stdout to the application log file
 RUN mkdir ./logs && touch ./logs/combined.log

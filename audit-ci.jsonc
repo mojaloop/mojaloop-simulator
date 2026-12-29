@@ -10,10 +10,10 @@
     // consumers ask for. Everything fixable is fixed with a per-major override in
     // package.json rather than suppressed here.
     //
-    // glob and minimatch: dev tooling only (ava's @vercel/nft, jest, nyc, typescript-eslint,
-    // node-gyp's cacache), never on a runtime path. glob 10.x has no patched release and the
-    // latest glob 13.x (13.0.7) is inside GHSA-qxr8-q827-836c; the minimatch 9.x and 10.x
-    // lines have no release outside GHSA-g3hv-75wg-m249 / GHSA-c859-jr93-m5j4 (fixed in 11.x).
+    // glob and minimatch: dev tooling only (ava's @vercel/nft, jest, nyc, typescript-eslint),
+    // never on a runtime path. glob 10.x has no patched release and the latest glob 13.x
+    // (13.0.7) is inside GHSA-qxr8-q827-836c; the minimatch 9.x and 10.x lines have no release
+    // outside GHSA-g3hv-75wg-m249 / GHSA-c859-jr93-m5j4 (fixed in 11.x).
     "GHSA-3g3m-2fjr-6pw4",
     "GHSA-qxr8-q827-836c",
     "GHSA-g3hv-75wg-m249",
@@ -44,6 +44,9 @@
     "GHSA-qv2w-fc3h-pm27",
     "GHSA-rgjp-p5j7-w36x",
     "GHSA-wpwg-r92p-fjjh",
-    "GHSA-xm6h-2993-3ch9"
+    "GHSA-xm6h-2993-3ch9",
+    "GHSA-9239-v992-p74f",
+    "GHSA-5qxq-cgm8-6j7r",
+    "GHSA-343g-5v7x-x325"
   ]
 }

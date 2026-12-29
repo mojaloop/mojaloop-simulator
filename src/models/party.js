@@ -31,7 +31,21 @@
  * @description Defines the party model structure and operations within the simulator.
  */
 
+const { logger } = require('../lib/logger');
 const { partyTable, partyExtensionTable, partyAccountsTable } = require('./constants');
+
+/**
+ * The extension and account writes below are not awaited: the party create/update resolves without
+ * waiting for them. Catch and log their errors here, because an unhandled rejection ends the process.
+ *
+ * @param {Promise} write       The un-awaited db write.
+ * @param {String} operation    What the write does, for the log.
+ * @param {String} idValue      The party idValue.
+ * @param {String} idSubValue   The optional party idSubValue.
+ */
+const logWriteFailure = (write, operation, idValue, idSubValue) => write.catch((err) => {
+    logger.error(`Party ${operation} failed for idValue ${idValue}${idSubValue ? ` idSubValue ${idSubValue}` : ''}: `, err);
+});
 
 /**
  * @typedef {Object} Party
@@ -241,10 +255,10 @@ module.exports = class Party {
         if (party.extensionList) {
             const { extensionList } = party;
             extensionList.forEach((extension) => {
-                this.db.get(
+                logWriteFailure(this.db.get(
                     `INSERT INTO ${partyExtensionTable} (idValue, idSubValue, key, value) VALUES (?, ?, ?, ?)`,
                     [idValue, idSubValue, extension.key, extension.value],
-                );
+                ), 'extension insert', idValue, idSubValue);
             });
         }
         if (party.accounts) {
@@ -292,32 +306,32 @@ module.exports = class Party {
             if (newParty.extensionList) {
                 const { extensionList } = newParty;
                 extensionList.forEach((extension) => {
-                    this.db.run(
+                    logWriteFailure(this.db.run(
                         `
                     UPDATE ${partyExtensionTable}
                     SET value = ?
                     WHERE key = ? AND idValue = ? AND idSubValue IS NULL`,
                         [extension.value, extension.key, idValue],
-                    );
-                    this.db.run(
+                    ), 'extension update', idValue, idSubValue);
+                    logWriteFailure(this.db.run(
                         `
                     INSERT OR IGNORE INTO ${partyExtensionTable} (idValue, idSubValue, key, value)
                     VALUES (?, ?, ?, ?)`,
                         [idValue, idSubValue, extension.key, extension.value],
-                    );
+                    ), 'extension insert', idValue, idSubValue);
                 });
             }
             if (newParty.accounts) {
                 const { accounts } = newParty;
                 accounts.forEach((account) => {
-                    this.db.run(
+                    logWriteFailure(this.db.run(
                         `
                     UPDATE ${partyAccountsTable}
                     SET currency = ?, description = ?
                     WHERE address = ? AND idValue = ? AND idSubValue IS NULL`,
                         [account.address, idValue],
-                    );
-                    this.db.get(
+                    ), 'account update', idValue, idSubValue);
+                    logWriteFailure(this.db.get(
                         `
                     INSERT OR IGNORE INTO ${partyAccountsTable} (idValue, idSubValue, address, currency, description)
                     VALUES (?, ?, ?, ?, ?)`,
@@ -328,7 +342,7 @@ module.exports = class Party {
                             account.currency,
                             account.description,
                         ],
-                    );
+                    ), 'account insert', idValue, idSubValue);
                 });
             }
         } else {
@@ -353,32 +367,32 @@ module.exports = class Party {
             if (newParty.extensionList) {
                 const { extensionList } = newParty;
                 extensionList.forEach((extension) => {
-                    this.db.run(
+                    logWriteFailure(this.db.run(
                         `
                     UPDATE ${partyExtensionTable}
                     SET value = ?
                     WHERE key = ? AND idValue = ? AND idSubValue = ?`,
                         [extension.value, extension.key, idValue, idSubValue],
-                    );
-                    this.db.run(
+                    ), 'extension update', idValue, idSubValue);
+                    logWriteFailure(this.db.run(
                         `
                     INSERT OR IGNORE INTO ${partyExtensionTable} (idValue, idSubValue, key, value)
                     VALUES (?, ?, ?, ?)`,
                         [idValue, idSubValue, extension.key, extension.value],
-                    );
+                    ), 'extension insert', idValue, idSubValue);
                 });
             }
             if (newParty.accounts) {
                 const { accounts } = newParty;
                 accounts.forEach((account) => {
-                    this.db.run(
+                    logWriteFailure(this.db.run(
                         `
                     UPDATE ${partyAccountsTable}
                     SET currency = ?, description = ?
                     WHERE address = ? AND idValue = ? AND idSubValue = ?`,
                         [account.address, idValue, idSubValue],
-                    );
-                    this.db.get(
+                    ), 'account update', idValue, idSubValue);
+                    logWriteFailure(this.db.get(
                         `
                     INSERT OR IGNORE INTO ${partyAccountsTable} (idValue, idSubValue, address, currency, description)
                     VALUES (?, ?, ?, ?, ?)`,
@@ -389,7 +403,7 @@ module.exports = class Party {
                             account.currency,
                             account.description,
                         ],
-                    );
+                    ), 'account insert', idValue, idSubValue);
                 });
             }
         }
