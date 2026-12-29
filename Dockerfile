@@ -27,6 +27,9 @@ COPY src /opt/app/src
 FROM node:${NODE_VERSION}
 WORKDIR /opt/app/
 
+# Take the Alpine security fixes released after the base image was built
+RUN apk upgrade --no-cache
+
 # Create empty log file & link stdout to the application log file
 RUN mkdir ./logs && touch ./logs/combined.log
 RUN ln -sf /dev/stdout ./logs/combined.log
